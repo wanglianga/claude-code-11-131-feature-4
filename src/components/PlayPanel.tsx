@@ -92,6 +92,9 @@ export function PlayPanel({ s }: { s: Studio }) {
               共 {chain.ids.length} 节 · {chain.loco ? `含机车 ${chain.loco.label}（可动）` : '无机车静止链（需被机车挂接）'} ·
               两端固定，推进即沿该序列向任一端整体移动一格。
             </div>
+            <button className="btn btn-warn blab-entry" onClick={() => s.openBrakingLab('selection')} title="把当前选中车串的节数投影到同一根有向直轨，做微步制动核验">
+              🛑 直线制动实验（投影此车串 {chain.ids.length} 节长度）
+            </button>
           </>
         ) : (
           <div className="muted">点击棋盘上的机车或货车选择一条车列；序号徽标按链序显示。</div>

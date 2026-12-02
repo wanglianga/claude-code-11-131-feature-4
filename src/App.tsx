@@ -4,6 +4,7 @@ import { PlayPanel } from './components/PlayPanel';
 import { EditorPanel } from './components/EditorPanel';
 import { LogPanel } from './components/LogPanel';
 import { ChecksModal, HelpModal, LibraryModal } from './components/Modals';
+import { BrakingModal } from './components/BrakingLab';
 
 export default function App() {
   const s = useStudio();
@@ -26,6 +27,7 @@ export default function App() {
 
         <div className="top-actions">
           <button className="btn btn-ghost" onClick={() => s.setModal('library')}>📚 工程库</button>
+          <button className="btn btn-ghost btn-braking" onClick={() => s.openBrakingLab('default')} title="直线制动实验：微步同步仿真 + 全制动预测与最早冲突">🛑 直线制动实验</button>
           <button className="btn btn-ghost" onClick={() => s.setModal('checks')}>🧪 场景自检</button>
           <button className="btn btn-ghost" onClick={() => s.setModal('help')}>❓ 规则</button>
         </div>
@@ -119,6 +121,7 @@ export default function App() {
       {s.modal === 'library' && <LibraryModal s={s} />}
       {s.modal === 'checks' && <ChecksModal s={s} />}
       {s.modal === 'help' && <HelpModal s={s} />}
+      {s.modal === 'braking' && <BrakingModal s={s} />}
     </div>
   );
 }

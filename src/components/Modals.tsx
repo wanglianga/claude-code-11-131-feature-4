@@ -3,10 +3,10 @@ import { Studio } from '../state/studio';
 import { CheckResult, runAllScenarios } from '../engine/scenarios';
 import { Level } from '../engine/types';
 
-function ModalShell({ title, onClose, children, wide }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
+export function ModalShell({ title, onClose, children, wide, xl }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean; xl?: boolean }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className={`modal ${wide ? 'wide' : ''}`} onClick={(e) => e.stopPropagation()}>
+      <div className={`modal ${wide ? 'wide' : ''} ${xl ? 'xl' : ''}`} onClick={(e) => e.stopPropagation()}>
         <div className="modal-head">
           <h2>{title}</h2>
           <button className="modal-close" onClick={onClose}>✕</button>
@@ -89,7 +89,7 @@ export function ChecksModal({ s }: { s: Studio }) {
         )}
       </div>
       <div className="check-list">
-        {running && <div className="muted">正在执行道岔叙事、撞占用、脱空钩、两机车、跨岔保存与装车解法回放…</div>}
+        {running && <div className="muted">正在执行道岔叙事、撞占用、脱空钩、两机车、跨岔保存、装车解法与直线制动微步核验…</div>}
         {results?.map((r) => (
           <details key={r.id} className={`check-card ${r.ok ? 'pass' : 'fail'}`} open={!r.ok}>
             <summary>
@@ -145,8 +145,12 @@ export function HelpModal({ s }: { s: Studio }) {
           <p>切到「编辑」：用轨道/道岔/车挡工具画格，放置机车货车，用挂接/拆钩工具连车，用「目标读序」工具按顺序点格并为每格指定颜色或车辆身份。所有工程可保存到 IndexedDB，支持撤销/重做（Ctrl/⌘+Z、Ctrl/⌘+Shift+Z）。</p>
         </section>
         <section>
+          <h3>直线制动实验（🛑 顶栏入口 / 试玩面板投影选中车串）</h3>
+          <p>把父任务选定车串的节数投影到同一根有向直轨：轨长、车头格、正整数车长与当前速度（0..3 格/拍）由实验给出。每拍先采用命令下一速度（相对上一拍最多 ±1），再按微步让所有车<b>同微步同时</b>移动一格、车尾随长度保持，每个微步检查轨界与占格重叠。释放命令前假设本拍后所有车每拍减 1 至停，核验<b>全部中间微步</b>（不只拍末），任一越界/碰撞都拒绝并显示最早冲突微步；预测失败不推进时钟，改速度后旧预测立即作废。视图含时空占用条带、最早冲突高亮与实际微步回放、预测↔实际一致性比对，并内置「中间追及」「车尾初始越界」「车头越终端」「恢复一致」等强制例。</p>
+        </section>
+        <section>
           <h3>验证入口</h3>
-          <p>顶栏「场景自检」运行 6 组带断言的可执行例子（含三车入岔切岔倒回、撞占用、脱空钩、两机车、跨岔保存、装车解法）；命令行 <code>npm test</code> 运行同样的 Vitest 套件（13 个测试）。本应用是抽象调车谜题，不模拟真实铁路安全规程。</p>
+          <p>顶栏「场景自检」运行 7 组带断言的可执行例子（原 6 组 + 直线制动 38 项断言，共 111 项）；命令行 <code>npm test</code> 运行同样的 Vitest 套件（3 个测试文件、28 个测试，含 <code>test/braking.test.ts</code> 11 个制动用例与 4 个 React 冒烟）。本应用是抽象调车谜题 + 教学化制动微步实验，不模拟真实铁路安全规程。</p>
         </section>
       </div>
       <div className="btn-row">

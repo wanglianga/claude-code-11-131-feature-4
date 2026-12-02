@@ -27,7 +27,9 @@ import {
 
 export type Mode = 'play' | 'edit';
 export type TabId = 'play' | 'edit' | 'log' | 'checks';
-export type ModalId = null | 'library' | 'checks' | 'help';
+export type ModalId = null | 'library' | 'checks' | 'help' | 'braking';
+/** 直线制动实验打开时的种子：默认强制预设，或投影当前选中车串 */
+export type BrakingSeedKind = 'default' | 'selection';
 
 export interface Selection {
   kind: 'vehicle' | 'cell' | 'link' | null;
@@ -54,6 +56,7 @@ export function useStudio() {
   const [mode, setMode] = useState<Mode>('play');
   const [tab, setTab] = useState<TabId>('play');
   const [modal, setModal] = useState<ModalId>(null);
+  const [brakingSeed, setBrakingSeed] = useState<BrakingSeedKind>('default');
 
   const [play, setPlay] = useState<GameState>(() => createGame(BUILTIN_LEVELS[0]));
   const [playPast, setPlayPast] = useState<GameState[]>([]);
@@ -546,6 +549,12 @@ export function useStudio() {
 
   const cancelInteraction = useCallback(() => setInteraction({ mode: 'normal' }), []);
 
+  /** 打开直线制动实验视图；selection 时把当前选中车串投影为实验车长 */
+  const openBrakingLab = useCallback((seed: BrakingSeedKind = 'default') => {
+    setBrakingSeed(seed);
+    setModal('braking');
+  }, []);
+
   // ---------------- 键盘快捷键 ----------------
 
   useEffect(() => {
@@ -593,6 +602,7 @@ export function useStudio() {
     // setters
     setTab, setModal, setSelection, setTool, setPaintPiece, setVehicleColor, setActiveGoalId,
     setMode: switchMode,
+    brakingSeed, openBrakingLab,
     // level lifecycle
     openLevel, newProject, saveProject, deleteProject,
     // play

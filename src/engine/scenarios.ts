@@ -19,6 +19,7 @@ import {
   LEVEL_SWITCH_SCENARIO,
 } from './seed';
 import * as idb from '../db/idb';
+import { runBrakingLabCheck } from './braking-scenarios';
 
 export interface Assertion {
   name: string;
@@ -304,6 +305,7 @@ export async function runAllScenarios(): Promise<CheckResult[]> {
     await guard('two-locos', '两机车挂接', runTwoLocos),
     await guard('cross-switch-save', '跨岔保存', runCrossSwitchSave),
     await guard('loading-solution', '装车解法', runLoadingSolution),
+    await guard('braking-lab', '直线制动实验', runBrakingLabCheck),
   ];
 }
 
@@ -314,4 +316,5 @@ export const SCENARIO_META = [
   { id: 'two-locos', title: '两机车挂接' },
   { id: 'cross-switch-save', title: '保存中跨岔（IndexedDB）' },
   { id: 'loading-solution', title: '装车关卡完整解法' },
+  { id: 'braking-lab', title: '直线制动：微步追及与全制动核验' },
 ] as const;
